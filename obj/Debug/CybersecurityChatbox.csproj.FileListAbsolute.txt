@@ -1,0 +1,8 @@
+C:\Users\lab_services_student\source\repos\CybersecurityChatbox\CybersecurityChatbox\bin\Debug\CybersecurityChatbox.exe.config
+C:\Users\lab_services_student\source\repos\CybersecurityChatbox\CybersecurityChatbox\bin\Debug\CybersecurityChatbox.exe
+C:\Users\lab_services_student\source\repos\CybersecurityChatbox\CybersecurityChatbox\bin\Debug\CybersecurityChatbox.pdb
+C:\Users\lab_services_student\source\repos\CybersecurityChatbox\CybersecurityChatbox\obj\Debug\CybersecurityChatbox.csproj.AssemblyReference.cache
+C:\Users\lab_services_student\source\repos\CybersecurityChatbox\CybersecurityChatbox\obj\Debug\CybersecurityChatbox.csproj.CoreCompileInputs.cache
+C:\Users\lab_services_student\source\repos\CybersecurityChatbox\CybersecurityChatbox\obj\Debug\CybersecurityChatbox.exe
+C:\Users\lab_services_student\source\repos\CybersecurityChatbox\CybersecurityChatbox\obj\Debug\CybersecurityChatbox.pdb
+C:\Users\lab_services_student\source\repos\CybersecurityChatbox\CybersecurityChatbox\bin\Debug\greeting.wav
