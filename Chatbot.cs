@@ -66,5 +66,88 @@ namespace CybersecurityChatbox
         // TODO: Add RunConversation() method in next commit
         // TODO: Add GetResponse() method in next commit
         // TODO: Add TypeLine() method in next commit
+        private void TypeLine(string message, int delay = 40)
+        {
+            foreach (char c in message)
+            {
+                Console.Write(c);
+                Thread.Sleep(delay);
+            }
+            Console.WriteLine();
+        }
+
+        public void Start()
+        {
+            // Play the voice greeting
+            PlayVoiceGreeting();
+
+            // Display ASCII art logo
+            DisplayAsciiArt();
+
+            // Text greeting and name input
+            TypeLine("Hello! I'm your Cybersecurity Awareness Assistant.");
+            TypeLine("What is your name?");
+            userName = Console.ReadLine();
+
+            // Validate name input
+            while (string.IsNullOrWhiteSpace(userName))
+            {
+                TypeLine("I didn't catch that. Please tell me your name:");
+                userName = Console.ReadLine();
+            }
+
+            TypeLine($"Nice to meet you, {userName}! Let's learn about cybersecurity.");
+            TypeLine("You can ask me about password safety, phishing, safe browsing, or just say 'help'.");
+            TypeLine("Type 'exit' to end the chat.");
+        }
+
+        public void RunConversation()
+        {
+            while (true)
+            {
+                Console.Write("\nYou: ");
+                string input = Console.ReadLine()?.Trim();
+
+                if (string.IsNullOrWhiteSpace(input))
+                {
+                    TypeLine("I didn't quite understand that. Could you rephrase?");
+                    continue;
+                }
+
+                if (input.Equals("exit", StringComparison.OrdinalIgnoreCase))
+                {
+                    TypeLine($"Goodbye, {userName}! Stay safe online!");
+                    break;
+                }
+
+                string response = GetResponse(input);
+                TypeLine(response);
+            }
+        }
+
+        private string GetResponse(string input)
+        {
+            // Check if input contains any keyword from responses
+            foreach (var kvp in responses)
+            {
+                // Case-insensitive check using IndexOf (works in all .NET versions)
+                if (input.IndexOf(kvp.Key, StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return kvp.Value;
+                }
+            }
+
+            // Handle help command
+            if (input.Equals("help", StringComparison.OrdinalIgnoreCase))
+            {
+                return "You can ask me about: password safety, phishing, safe browsing, or ask 'how are you', 'what's your purpose', 'what can I ask you about'.";
+            }
+
+            // Default response for unrecognized input
+            return "I'm not sure about that. Try asking about password safety, phishing, or safe browsing.";
+        }
     }
 }
+
+
+
